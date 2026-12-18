@@ -22,10 +22,10 @@
 #include <stdlib.h>
 #include <string.h>
 
-//	ETSI TS 101 756 V2.2.1: Registered Tables
+//	ETSI TS 101 756 V2.5.1 (2025-06): Registered Tables
 //	for Extended Country Code, Country Id, Language Code,
 //	Program Type, User Application Type, Content Type
-//	https://www.etsi.org/deliver/etsi_ts/101700_101799/101756/02.02.01_60/ts_101756v020201p.pdf
+//	https://www.etsi.org/deliver/etsi_ts/101700_101799/101756/02.05.01_60/ts_101756v020501p.pdf
 
 //	ETSI TR 101 496-3 V1.1.2
 //	protection level/classes, ..
@@ -51,10 +51,11 @@ struct country_codes {
 //	following countryTable[] is sorted over all regions to make
 //	it easier to find "missing" / "old" but still unused entries.
 //	achieved by searching old standard tables document for each ECC code.
-//	Table 3: ITU Region 1 - European broadcasting area
-//	Table 4: ITU Region 1 - African broadcasting area
-//	Table 6: ITU Region 2 - North and South Americas
-//	Table 7: ITU Region 3 - Asia and Pacific
+//	Table 3: ITU Region 1 - Europe and CIS area
+//	Table 4: ITU Region 1 - Africa area
+//	Table 5: ITU Region 2 - Arab States area
+//	Table 6: ITU Region 2 - The Americas area
+//	Table 7: ITU Region 3 - Asia and Pacific area
 
 static country_codes countryTable[] = {
     {0xA0, 0x1, "United States of America (1)"},
@@ -72,7 +73,10 @@ static country_codes countryTable[] = {
     {0xA0, 0xD, "United States of America (D)"},
     {0xA0, 0xE, "United States of America (E)"},
 
+    {0xA1, 0xB, "Canada"},
     {0xA1, 0xC, "Canada"},
+    {0xA1, 0xD, "Canada"},
+    {0xA1, 0xE, "Canada"},
     {0xA1, 0xF, "Greenland"},
 
     {0xA2, 0x1, "Anguilla"},
@@ -85,7 +89,10 @@ static country_codes countryTable[] = {
     {0xA2, 0x8, "Costa Rica"},
     {0xA2, 0x9, "Cuba"},
     {0xA2, 0xA, "Argentina"},
+    {0xA2, 0x3, "Brazil"},
     {0xA2, 0xB, "Brazil"},
+    {0xA2, 0xC, "Brazil"},
+    {0xA2, 0xD, "Brazil"},
     {0xA2, 0xC, "Bermuda"},
     {0xA2, 0xD, "Netherlands Antilles"},
     {0xA2, 0xE, "Guadeloupe"},
@@ -119,12 +126,15 @@ static country_codes countryTable[] = {
     {0xA4, 0xC, "El Salvador"},
     {0xA4, 0xD, "Haiti"},
     {0xA4, 0xE, "Venezuela"},
-    {0xA4, 0xF, "Mexico"},
+    {0xA4, 0xF, "Virgin Islands (British)"},  // Mexico moved to 0xA5
 
+    {0xA5, 0xB, "Mexico"},
     {0xA5, 0xC, "St. Vincent"},
-             // British and USA have sameIDs! amended "or USA"
-    {0xA5, 0xF, "Virgin islands (British or USA)"},
-    {0xA5, 0xF, "Virgin islands (USA)"},  // keep this entry .. doesn't hurt
+    {0xA5, 0xD, "Mexico"},
+    {0xA5, 0xE, "Mexico"},
+    {0xA5, 0xF, "Mexico"},  // Virgin Islands (British) moved to 0xA4, USA to 0xA0
+
+    {0xA6, 0xB, "Brazil"},
 
     {0xA6, 0xF, "St. Pierre and Miquelon"},
 
@@ -174,6 +184,7 @@ static country_codes countryTable[] = {
     {0xD2, 0xC, "Cote d'Ivoire"},
     {0xD2, 0xD, "Zanzibar"},
     {0xD2, 0xE, "Zambia"},
+    {0xD2, 0xF, "Eritrea"},
 
     {0xD3, 0x3, "Western Sahara"},
     {0xD3, 0x4, "Cabinda"},  // was in V1.4.1. was removed later. but IDs are
@@ -184,6 +195,8 @@ static country_codes countryTable[] = {
     {0xD3, 0xA, "Mauritius"},
     {0xD3, 0xC, "Sudan"},
 
+    {0xD4, 0xA, "South Sudan"},
+
     {0xE0, 0x1, "Germany"},
     {0xE0, 0x2, "Algeria"},
     {0xE0, 0x3, "Andorra"},
@@ -191,8 +204,7 @@ static country_codes countryTable[] = {
     {0xE0, 0x5, "Italy"},
     {0xE0, 0x6, "Belgium"},
     {0xE0, 0x7, "Russian Federation"},
-    {0xE0, 0x8, "Azores (Portugal)"},  // was in V1.4.1. was removed later. but
-                                       // IDs are unused .. so keep it here
+    {0xE0, 0x8, "Palestine"},  // was Azores (Portugal) in V1.4.1
     {0xE0, 0x9, "Albania"},
     {0xE0, 0xA, "Austria"},
     {0xE0, 0xB, "Hungary"},
@@ -237,7 +249,7 @@ static country_codes countryTable[] = {
     {0xE3, 0x1, "Montenegro"},
     {0xE3, 0x2, "Ireland"},
     {0xE3, 0x3, "Turkey"},
-    {0xE3, 0x4, "Macedonia"},
+    {0xE3, 0x4, "Republic of North Macedonia"},
     {0xE3, 0x5, "Tajikistan"},  // was in V1.4.1. was removed later. but IDs are
                                 // unused .. so keep it here
     {0xE3, 0x8, "Netherlands"},
@@ -253,8 +265,7 @@ static country_codes countryTable[] = {
 
     {0xE4, 0x1, "Moldova"},
     {0xE4, 0x2, "Estonia"},
-    {0xE4, 0x3, "Macedonia / Kyrghyzstan"}, // amended "/ Kyrghyzstan" double used Id
-    {0xE4, 0x3, "Kyrghyzstan"},   // keep this entry .. doesn't hurt
+    {0xE4, 0x3, "Republic of North Macedonia"},  // Kyrghyzstan moved to 0xE5 0x3
     {0xE4, 0x6, "Ukraine"},
     {0xE4, 0x7, "Kosovo"},
     {0xE4, 0x8, "Portugal"},
@@ -264,6 +275,8 @@ static country_codes countryTable[] = {
     {0xE4, 0xC, "Georgia"},
     {0xE4, 0xE, "Turkmenistan"},
     {0xE4, 0xF, "Bosnia Herzegovina"},
+
+    {0xE5, 0x3, "Kyrghyzstan"},
 
     {0xF0, 0x1, "Australia: Capital Cities (commercial and community)"},
     {0xF0, 0x2, "Australia: New South Wales and ACT"},
@@ -628,6 +641,7 @@ const char *getUserApplicationType(int16_t appType) {
     case 0x0b:  return "Voice applications";
     case 0x0c:  return "Middleware";
     case 0x0d:  return "Filecasting";
+    case 0x0e:  return "FIS";
     case 0x44a: return "Journaline";
     default:    return "unknown (UserApp)";
   }
